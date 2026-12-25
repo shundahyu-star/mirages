@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-900 -700 1800 1500" preserveAspectRatio="none">
+<!--what youd see with no bending. y=0 is the ground where the cactus is-->
+<rect x="-900" y="-700" width="1800" height="702" fill="#9bd3ec"/>
+<g fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"><path d="M-560-255C-585-290-545-318-520-300-508-335-455-335-445-300-415-315-385-285-405-255Z"/><path d="M330-225C312-250 340-275 362-262 372-290 415-290 424-262 450-272 472-245 456-225Z"/></g>
+<rect x="-900" y="0" width="1800" height="800" fill="#ecd3a0"/>
+<path d="M-900 0C-600-4-300 3 0 0S600-3 900 0" fill="none" stroke="#111" stroke-width="5"/>
+<path d="M-175 0L-1108 800H1108L175 0Z" fill="#5c5c61" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+<g fill="#fff"><path d="M-9 28L-11 50H11L9 28Z"/><path d="M-14 82L-18 122H18L14 82Z"/><path d="M-23 178L-30 245H30L23 178Z"/><path d="M-38 340L-49 460H49L38 340Z"/><path d="M-62 600L-82 790H82L62 600Z"/></g>
+<g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M-420 70l26-5M-560 150l40-6M470 90l30 4M610 190l44-5M-690 260l50 4M740 330l54-6"/></g>
+<g transform="scale(.777)" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#5f9e5a"><path d="M-21 2C-23-50-22-120-20-172-18-206 19-208 21-173 23-120 22-52 21 2Z"/><path d="M-21-66C-46-66-62-74-63-98-64-112-64-122-62-134-59-148-41-147-39-133-38-122-41-106-36-101-32-97-28-98-21-98Z"/><path d="M21-92C36-92 42-94 43-108 43-124 42-138 44-152 47-166 65-165 67-151 68-134 68-118 66-100 63-72 46-62 21-61Z"/><path d="M-6-20C-7-70-7-120-5-160M8-34C9-80 9-120 7-150" fill="none" stroke-width="3.5"/></g>
+</svg>

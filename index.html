@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--page made w/ Claude (Anthropic)-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirages</title>
+<meta name="description" content="A mirage is an optical illusion caused by light bending (refraction) as it passes through air of different temperatures.">
+<link rel="icon" href="assets/svg/cactus.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero"><h1>Mirages</h1></header>
+
+<main>
+  <section>
+    <p>A mirage is an optical illusion caused by light bending (refraction) as it passes through air of different temperatures. Because light travels slightly faster through air that is less dense, a beam of light curves toward the colder, denser air instead of moving in a straight line.</p>
+    <p>Compare this to a toboggan sliding downhill: when one side of the sled hits a patch of mud and slows down first while the other side stays on the snow, the sled turns toward the mud. In the same way, when one edge of a light beam hits a patch of colder, denser air, that side slows down first, bending the light toward the cold air.</p>
+    <figure>
+      <img src="assets/tobaggan.png" width="1344" height="758" alt="Two drawings of a toboggan seen from above. In the first it slides straight. In the second its right side catches a patch of mud and the sled turns toward the mud.">
+      <figcaption>Figure 1: Toboggan analogy.</figcaption>
+    </figure>
+
+    <!--toy 1: push cold or hot air around a flashlight beam-->
+    <div class="toy" id="toy-beam">
+      <h3>Bend a beam</h3>
+      <p class="how">Drag the patch of air above or below the light. Then heat it up.</p>
+      <svg class="stage" role="group" aria-label="A flashlight beam passing a patch of air you can move"></svg>
+      <div class="panel solo">
+        <p class="say"></p>
+        <label class="slide"><span>Patch temperature</span><output></output>
+          <input type="range" min="-40" max="80" step="1" value="-30"></label>
+      </div>
+      <details>
+        <summary>The math behind it</summary>
+        <div class="math">
+          <math display="block"><mi>n</mi><mo>−</mo><mn>1</mn><mo>≈</mo><mo>(</mo><msub><mi>n</mi><mtext>ref</mtext></msub><mo>−</mo><mn>1</mn><mo>)</mo><mfrac><msub><mi>T</mi><mtext>ref</mtext></msub><mi>T</mi></mfrac><mfrac><mi>P</mi><msub><mi>P</mi><mtext>ref</mtext></msub></mfrac></math>
+          <p>Colder air has a bigger refractive index <i>n</i>, so light goes slower in it.</p>
+          <math display="block"><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>z</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><msub><mi>n</mi><mi>c</mi></msub></mfrac><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>z</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mi>E</mi></msub></mfrac></math>
+          <p>How fast <i>n</i> changes with height sets how hard the beam curves. All three demos are governed by these two equations.</p>
+          <p class="live"></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inferior Mirages <span>(Warm Ground, Cool Air Above)</span></h2>
+    <p>An inferior mirage is the most common kind, like the puddle you see on a hot road in summer or in the desert. The hot ground warms the air right above it, leaving a layer of hot, less dense air trapped under cooler, denser air above.</p>
+    <p>When light from the sky travels downward into this warm air layer, it speeds up and bends upward toward the cooler air above. When that curved light reaches your eyes, your brain assumes light always travels in straight lines, so it sees a patch of blue sky on the road—making it look like shimmering water.</p>
+
+    <!--toy 2: the fake puddle-->
+    <div class="toy" id="toy-road">
+      <h3>Find the puddle</h3>
+      <p class="how">Drag the handle to look farther down the road.</p>
+      <svg class="stage" role="group" aria-label="Side view of a hot road, an eye, and the light reaching it"></svg>
+      <p class="key"><span class="real">the light’s real path</span><span class="brain">where your brain thinks it came from</span></p>
+      <div class="panel">
+        <figure class="view"><svg viewBox="0 0 800 450" role="img" aria-label="What the eye sees looking down the road"></svg><figcaption>What you see. The ring is the spot you’re looking at.</figcaption></figure>
+        <div class="side">
+          <p class="say"></p>
+          <label class="slide"><span>Ground temperature</span><output></output>
+            <input type="range" min="30" max="70" step="0.5" value="58"></label>
+          <p class="note"><span class="far"></span>Heights in the side view are stretched a lot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Superior Mirages <span>(Cold Surface, Warm Air Above)</span></h2>
+    <p>A superior mirage happens in the opposite setup, such as over cold ocean water, snow, or ice. Here, the cold surface chills the air right above it, trapping a layer of cold, dense air underneath warmer air above.</p>
+    <figure>
+      <img src="assets/flashlight.png" width="1524" height="640" alt="Two drawings of a flashlight. In normal conditions the beam goes straight. With a cold patch of air under it, the beam bends down toward the cold.">
+      <figcaption>Figure 2: Light beam bending downward when it grazes a patch of colder, denser air.</figcaption>
+    </figure>
+    <p>When light from a distant object—like a ship or shoreline—travels upward, it hits the warmer air and curves back downward into the cold, dense air near the surface. Because the light enters your eyes angled downward, your brain traces it back higher than it really is, making distant objects look stretched, lifted, or floating above the horizon.</p>
+
+    <!--toy 3: floating ship-->
+    <div class="toy" id="toy-ship">
+      <h3>Lift a ship</h3>
+      <p class="how">Warm up the air above the sea, then drag the ship farther away.</p>
+      <svg class="stage" role="group" aria-label="Side view of a curved sea, a ship, and the light reaching your eye"></svg>
+      <p class="key"><span class="real">the light’s real path</span><span class="brain">where your brain thinks it came from</span></p>
+      <div class="panel">
+        <figure class="view"><svg viewBox="0 0 800 450" role="img" aria-label="What the eye sees looking out to sea"></svg><figcaption>What you see</figcaption></figure>
+        <div class="side">
+          <p class="say"></p>
+          <label class="slide"><span>Air above is warmer by</span><output></output>
+            <input type="range" min="0" max="13" step="0.25" value="9"></label>
+          <p class="note">Heights in the side view are stretched a lot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Conclusion</h2>
+    <p>Everyday temperature differences change the density of the air, turning the atmosphere into a giant natural lens that bends light and changes how distant things look.</p>
+  </section>
+</main>
+
+<script src="claude-animations.js"></script>
+<script src="mirage.js"></script>
+</body>
+</html>

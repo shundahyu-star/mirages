@@ -1,0 +1,107 @@
+/*styles made w/ Claude (Anthropic), colors picked from my drawings*/
+:root {
+  color-scheme: light;
+  --ink: #111;
+  --soft: #5d5d63;
+  --paper: #fff;
+  --red: #e60012;
+  --sky: #9bd3ec;
+  --focus: #0a6cff;
+  font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure { margin: 0; }
+
+/*---- hero ----*/
+.hero { padding: clamp(2rem, 6vh, 4rem) 1rem clamp(1.5rem, 5vh, 3.5rem); background: var(--sky); border-bottom: 4px solid var(--ink); }
+.hero h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(4.6rem, 14vw, 11rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.045em;
+  text-align: center; white-space: nowrap;
+}
+
+/*---- the writing ----*/
+main { padding: clamp(3.5rem, 9vw, 7rem) 1.25rem; }
+section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr); }
+section > * { grid-column: 2; }
+section > p { font-size: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem); line-height: 1.58; letter-spacing: -0.006em; text-wrap: pretty; }
+section > p + p { margin-top: 1.4em; }
+section + section { margin-top: clamp(6rem, 13vw, 10.5rem); }
+
+h2 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.032em; margin-bottom: .6em; }
+h2 span { display: block; margin-top: .3em; font-size: .5em; font-weight: 500; line-height: 1.2; letter-spacing: -0.018em; color: var(--soft); }
+
+section > figure { grid-column: 1 / -1; width: 100%; max-width: 54rem; margin: clamp(2.5rem, 6vw, 4rem) auto; }
+figure img { display: block; width: 100%; height: auto; }
+section > figure figcaption { margin-top: 1rem; font-style: italic; color: var(--soft); text-align: center; }
+
+/*---- toys ----*/
+.toy { grid-column: 1 / -1; width: 100%; max-width: 68rem; margin: clamp(3rem, 7vw, 5rem) auto 0; }
+.toy h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.125rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.024em; }
+.how { margin: .4rem 0 1.25rem; font-size: 1.125rem; color: var(--soft); }
+.stage { display: block; width: 100%; height: clamp(290px, 38vw, 410px); border-radius: 22px; user-select: none; -webkit-user-select: none; }
+.stage text { font-size: 14px; font-weight: 600; fill: var(--ink); }
+
+.key { display: flex; flex-wrap: wrap; gap: .35rem 1.75rem; margin-top: .9rem; font-size: .9375rem; color: var(--soft); }
+.key span::before { content: ""; display: inline-block; width: 2rem; margin-right: .6rem; vertical-align: .28em; border-top: 6px solid var(--red); border-radius: 3px; }
+.key .brain::before { border-top: 3px dashed var(--ink); border-radius: 0; }
+
+.panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; margin-top: 1.5rem; }
+.panel.solo { align-items: center; }
+.view svg { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--sky); }
+.view figcaption { margin-top: .6rem; font-size: .9375rem; color: var(--soft); }
+/*fixed min height so the slider doesnt jump when the sentance gets longer*/
+.say { min-height: 4.2em; font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); font-weight: 600; line-height: 1.38; letter-spacing: -0.014em; text-wrap: pretty; }
+.side .say { margin-bottom: 1.1rem; }
+/*small print under the big sentance*/
+.note { margin-top: 1rem; color: var(--soft); }
+.solo .say { min-height: 2.8em; }
+
+/*---- slider ----*/
+.slide { display: grid; grid-template-columns: 1fr auto; row-gap: .25rem; font-size: 1.0625rem; }
+.slide output { font-weight: 650; font-variant-numeric: tabular-nums; }
+.slide input { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.slide input:active { cursor: grabbing; }
+.slide input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--fill, 50%), #d9d9de var(--fill, 50%)); }
+.slide input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) var(--fill, 50%), #d9d9de var(--fill, 50%)); }
+.slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; transition: transform 120ms ease-out; }
+.slide input::-moz-range-thumb { width: 25px; height: 25px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; transition: transform 120ms ease-out; }
+.slide input:active::-webkit-slider-thumb { transform: scale(1.14); }
+.slide input:active::-moz-range-thumb { transform: scale(1.14); }
+.slide input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+
+/*---- drag handles ----*/
+.knob { cursor: grab; touch-action: none; outline: none; }
+.knob:active { cursor: grabbing; }
+.knob .face { transition: transform 120ms ease-out; }
+.knob:active .face { transform: scale(1.14); }
+.knob:focus-visible circle.ring { stroke: var(--focus); stroke-width: 5; }
+
+/*---- math dropdown ----*/
+details { margin-top: 1rem; font-size: 1rem; color: var(--soft); }
+summary { display: inline-block; padding: .6rem 0; cursor: pointer; color: var(--ink); font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; display: inline-block; margin-left: .5rem; font-weight: 500; }
+details[open] > summary::after { content: "−"; }
+summary:active { opacity: .55; }
+summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.math { max-width: 40rem; }
+.math math { margin: 1rem 0 .6rem; font-size: 1.3rem; color: var(--ink); text-align: left; }
+.live { font-variant-numeric: tabular-nums; }
+.math .live { margin-top: 1rem; }
+
+@media (max-width: 46rem) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .say, .solo .say { min-height: 5.6em; }
+  .panel.solo { gap: .25rem; }
+  /*drawings go edge to edge on phones so the words in them are readable*/
+  section > figure { width: calc(100% + 1.5rem); max-width: none; margin-inline: -.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knob .face, .slide input::-webkit-slider-thumb { transition: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --soft: #333; }
+}
