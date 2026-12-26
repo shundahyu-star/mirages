@@ -3,7 +3,7 @@ function add(parent, tag, attrs = {}) {
     set(box, attrs);
     parent.appendChild(box);
     return box;
-};
+}
 
 function set(el, attrs) {
     for (const name in attrs) {
@@ -14,12 +14,25 @@ function set(el, attrs) {
         }
     }
 }
-function line(points) {};
-function clamp(v, min, max) {};
-function kelvin(c) {};
-function index(T, z = 0) {};
-function indexSlope(T, dTdz, z = 0) {};
-function curve(dndz) {};
+
+function line(points) {
+    return 'M' + points.map(p => p[0] + ' ' + p[1]).join('L');
+}
+function clamp(v, min, max) {
+    return Math.min(max, Math.max(min, v));
+}
+function kelvin(c) {
+    return c + 273.75;
+}
+function index(T, z = 0) {
+     return 1 + (1.000277 - 1) * (288.15 / T) * Math.exp(-z / 8400);
+}
+function indexSlope(T, dTdz, z = 0) {
+    return -(index(T, z) - 1) * (dTdz / T + 1 / 8400);
+}
+function curve(dndz) {
+    return dndz / 1.000277 + 1 / 6371000;
+}cd
 function lazily(draw) {};
 function onResize(stage, redraw) {};
 function hookSlider(toy, format, redraw) {};
