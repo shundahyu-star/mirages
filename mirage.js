@@ -22,7 +22,7 @@ function clamp(v, min, max) {
     return Math.min(max, Math.max(min, v));
 }
 function kelvin(c) {
-    return c + 273.75;
+    return c + 273.15;
 }
 function index(T, z = 0) {
      return 1 + (1.000277 - 1) * (288.15 / T) * Math.exp(-z / 8400);
@@ -45,7 +45,15 @@ function lazily(draw) {
         });
     };
 }
-function onResize(stage, redraw) {};
+function onResize(stage, redraw) {
+    const size = { w: stage.clientWidth || 800, h: stage.clientHeight || 380 };
+    new ResizeObserver(() => {
+        size.w = stage.clientWidth;
+        size.h = stage.clientHeight;
+        redraw();
+    }).observe(stage);
+    return size;
+}
 function hookSlider(toy, format, redraw) {};
 function makeKnob(parent, label, arrows) {};
 function draggable(knob, stage, where, move, limits) {};
