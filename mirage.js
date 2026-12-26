@@ -154,7 +154,10 @@ function draggable(knob, stage, where, move, limits) {
     function Y(z) {
         return size.h / 2 - z / 3 * size.h;
     }
-
+    const blob = add(stage, 'path', {
+        stroke: '#111',
+        'stroke-width': 3
+    });
     const beam = add(stage, 'path', {
         fill: '#e60012',
         stroke: '#e60012',
@@ -164,6 +167,9 @@ function draggable(knob, stage, where, move, limits) {
         href: 'assets/svg/flashlight.svg',
         width: 118,
         height: 60
+    });
+        const label = add(stage, 'text', {
+        'text-anchor': 'middle'
     });
     const temp = hookSlider(toy, value => value + ' °C', redraw);
 
@@ -187,5 +193,24 @@ function draggable(knob, stage, where, move, limits) {
 
         set(beam, { d: line([...top, ...bottom.reverse()]) + 'Z' });
         set(lamp, { x: X(0) - 108, y: Y(0) - 30 });
+                const cx = X(patch.x);
+        const cy = Y(patch.z);
+        const rx = 52.5 / 300 * (size.w - 104);
+        const ry = 0.56 / 3 * size.h;
+        const colour = diff < 0 ? '#82c8e5' : '#f3a15c';
+        const strength = clamp(Math.abs(diff) / 50, 0, 1) * 100;
+
+        set(blob, {
+            d: blobPath(cx, cy, rx, ry),
+            fill: `color-mix(in srgb, ${colour} ${strength}%, #fff)`
+        });
+
+        let name = 'same as the rest';
+        if (diff < -3) {
+            name = 'cold air';
+        } else if (diff > 3) {
+            name = 'hot air';
+        }
+        set(label, { x: cx, y: cy + 5, text: name });
     }
 }
