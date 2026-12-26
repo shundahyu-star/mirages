@@ -140,3 +140,52 @@ function draggable(knob, stage, where, move, limits) {
     knob.addEventListener('pointerup', drop);
     knob.addEventListener('pointercancel', drop);
 }
+{
+    const toy = document.querySelector('#toy-beam');
+    const stage = toy.querySelector('.stage');
+    const patch = { x: 130, z: -0.5 };
+    const redraw = lazily(draw);
+    const size = onResize(stage, redraw);
+
+    function X(x) {
+        return 104 + x / 300 * (size.w - 104);
+    }
+
+    function Y(z) {
+        return size.h / 2 - z / 3 * size.h;
+    }
+
+    const beam = add(stage, 'path', {
+        fill: '#e60012',
+        stroke: '#e60012',
+        'stroke-width': 3
+    });
+    const lamp = add(stage, 'image', {
+        href: 'assets/svg/flashlight.svg',
+        width: 118,
+        height: 60
+    });
+    const temp = hookSlider(toy, value => value + ' °C', redraw);
+
+    function draw() {
+        const diff = temp() - 20;
+
+        function bend(x, z) {
+            const u = (x - patch.x) / 30;
+            const v = (z - patch.z) / 0.32;
+            const bump = diff * Math.exp(-(u * u + v * v) / 2);
+            return curve(indexSlope(kelvin(20) + bump, -bump * v / 0.32));
+        }
+
+        function ray(start) {
+            const points = trace(bend, start, 0, 300, 150, -99, true).pts;
+            return points.map(p => [X(p[0]), Y(p[1])]);
+        }
+
+        const top = ray(0.07);
+        const bottom = ray(-0.07);
+
+        set(beam, { d: line([...top, ...bottom.reverse()]) + 'Z' });
+        set(lamp, { x: X(0) - 108, y: Y(0) - 30 });
+    }
+}
