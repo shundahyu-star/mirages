@@ -32,8 +32,19 @@ function indexSlope(T, dTdz, z = 0) {
 }
 function curve(dndz) {
     return dndz / 1.000277 + 1 / 6371000;
-}cd
-function lazily(draw) {};
+}
+
+function lazily(draw) {
+    let waiting = false;
+    return () => {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(() => {
+            waiting = false;
+            draw();
+        });
+    };
+}
 function onResize(stage, redraw) {};
 function hookSlider(toy, format, redraw) {};
 function makeKnob(parent, label, arrows) {};
