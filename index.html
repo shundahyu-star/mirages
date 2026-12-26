@@ -38,7 +38,7 @@
           <math display="block"><mi>n</mi><mo>−</mo><mn>1</mn><mo>≈</mo><mo>(</mo><msub><mi>n</mi><mtext>ref</mtext></msub><mo>−</mo><mn>1</mn><mo>)</mo><mfrac><msub><mi>T</mi><mtext>ref</mtext></msub><mi>T</mi></mfrac><mfrac><mi>P</mi><msub><mi>P</mi><mtext>ref</mtext></msub></mfrac></math>
           <p>Colder air has a bigger refractive index <i>n</i>, so light goes slower in it.</p>
           <math display="block"><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>z</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><msub><mi>n</mi><mi>c</mi></msub></mfrac><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>z</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mi>E</mi></msub></mfrac></math>
-          <p>How fast <i>n</i> changes with height sets how hard the beam curves. All three demos are governed by these two equations.</p>
+          <p>How fast <i>n</i> changes with height sets how hard the beam curves. Both demos are governed by these two equations.</p>
           <p class="live"></p>
         </div>
       </details>
@@ -62,7 +62,6 @@
           <p class="say"></p>
           <label class="slide"><span>Ground temperature</span><output></output>
             <input type="range" min="30" max="70" step="0.5" value="58"></label>
-          <p class="note"><span class="far"></span>Heights in the side view are stretched a lot.</p>
         </div>
       </div>
     </div>
@@ -76,23 +75,6 @@
       <figcaption>Figure 2: Light beam bending downward when it grazes a patch of colder, denser air.</figcaption>
     </figure>
     <p>When light from a distant object—like a ship or shoreline—travels upward, it hits the warmer air and curves back downward into the cold, dense air near the surface. Because the light enters your eyes angled downward, your brain traces it back higher than it really is, making distant objects look stretched, lifted, or floating above the horizon.</p>
-
-    <!--toy 3: floating ship-->
-    <div class="toy" id="toy-ship">
-      <h3>Lift a ship</h3>
-      <p class="how">Warm up the air above the sea, then drag the ship farther away.</p>
-      <svg class="stage" role="group" aria-label="Side view of a curved sea, a ship, and the light reaching your eye"></svg>
-      <p class="key"><span class="real">the light’s real path</span><span class="brain">where your brain thinks it came from</span></p>
-      <div class="panel">
-        <figure class="view"><svg viewBox="0 0 800 450" role="img" aria-label="What the eye sees looking out to sea"></svg><figcaption>What you see</figcaption></figure>
-        <div class="side">
-          <p class="say"></p>
-          <label class="slide"><span>Air above is warmer by</span><output></output>
-            <input type="range" min="0" max="13" step="0.25" value="9"></label>
-          <p class="note">Heights in the side view are stretched a lot.</p>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="end">

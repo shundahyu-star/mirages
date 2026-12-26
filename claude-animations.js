@@ -99,19 +99,6 @@ function look(bend, eye, D, bottom, top, count) {
   return { rows, edge };
 }
 
-//finds the angle of the ray from your eye to a certain height, by halving
-//seen is what look() gave back, fallback is used if nothing reaches that high
-function rayToHeight(bend, eye, D, height, seen, fallback) {
-  const e = seen.edge;
-  const k = e.findIndex((a, i) => i < e.length - 1 && a.m >= height && e[i + 1].m < height);
-  let hi = k < 0 ? fallback : e[k].th, lo = k < 0 ? fallback : e[k + 1].th;
-  for (let i = 0; i < 14; i++) {
-    const c = (hi + lo) / 2;
-    if (trace(bend, eye, c, D, 200).z >= height) hi = c; else lo = c;
-  }
-  return { angle: hi, row: k };
-}
-
 //lumpy outline for the patch of air, centre cx,cy and size rx,ry
 function blobPath(cx, cy, rx, ry) {
   const lumps = [1, .97, 1.02, .98, 1.03, 1.02, .95, .9, .93, 1, 1.03, .98];

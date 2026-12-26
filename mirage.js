@@ -214,3 +214,163 @@ function draggable(knob, stage, where, move, limits) {
         set(label, { x: cx, y: cy + 5, text: name });
     }
 }
+{
+    const toy = document.querySelector('#toy-road');
+    const stage = toy.querySelector('.stage');
+    const view = toy.querySelector('.view svg');
+    const redraw = lazily(draw);
+    const size = onResize(stage, redraw);
+    let aim = 250;
+    let wet = [];
+
+    function X(x) {
+        return 58 + x / 780 * (size.w - 58);
+    }
+
+    function Y(z) {
+        return size.h - 62 - z / 3.4 * (size.h - 62);
+    }
+
+    add(stage, 'rect', { width: '100%', height: '100%', fill: '#9bd3ec' });
+    const heat = [0, 1, 2, 3].map(() => add(stage, 'rect', { x: 0, width: '100%', fill: '#f3a15c' }));
+    const ground = add(stage, 'rect', { x: 0, width: '100%', height: 62, fill: '#5c5c61' });
+    const edge = add(stage, 'path', { stroke: '#111', 'stroke-width': 3 });
+    const cactus = add(stage, 'image', { href: 'assets/svg/cactus.svg' });
+    const puddle = add(stage, 'rect', {
+        height: 13,
+        rx: 6.5,
+        fill: '#9bd3ec',
+        stroke: '#111',
+        'stroke-width': 2,
+        'stroke-dasharray': '5 5'
+    });
+    const drawRay = marker(stage);
+    const brain = add(stage, 'path', {
+        fill: 'none',
+        stroke: '#111',
+        'stroke-width': 3,
+        'stroke-dasharray': '9 8'
+    });
+    const eye = add(stage, 'image', { href: 'assets/svg/eye.svg', width: 50, height: 44 });
+    add(stage, 'text', { x: 18, y: 30, text: 'air 30 °C' });
+    const groundTag = add(stage, 'text', { x: 18, style: 'fill: #fff' });
+    const knob = makeKnob(stage, 'Where you look', 'M-5 -5L-10 0L-5 5M5 -5L10 0L5 5');
+    const distance = add(knob, 'text', { y: 5, style: 'fill: #fff' });
+
+    const picture = strips(view, 100, 'assets/svg/view-road.svg', { x: -9, y: -7, w: 18, h: 15 });
+    const ring = add(view, 'g', { fill: 'none' });
+    add(ring, 'circle', { r: 17, stroke: '#fff', 'stroke-width': 8 });
+    add(ring, 'circle', { r: 17, stroke: '#111', 'stroke-width': 3.5 });
+
+    const temp = hookSlider(toy, value => Math.round(value) + ' °C', redraw);
+
+    function draw() {
+        const hot = temp() - 30;
+
+        function bend(x, z) {
+            const extra = hot * Math.exp(-z / 0.2);
+            return curve(indexSlope(kelvin(30) + extra, -extra / 0.2, z));
+        }
+
+        // side view
+        const groundY = Y(0);
+        set(ground, { y: groundY });
+        set(edge, { d: `M0 ${groundY}H${size.w}` });
+        heat.forEach((band, i) => {
+            const top = Y(0.12 + i * 0.13);
+            set(band, { y: top, height: groundY - top, opacity: hot / 40 * 0.3 });
+        });
+
+        const cactusHeight = 1.6 * (groundY - Y(1)) * 215 / 206;
+        const cactusWidth = cactusHeight * 160 / 215;
+        set(cactus, {
+            x: X(650) - cactusWidth / 2,
+            y: groundY - cactusHeight * 210 / 215,
+            width: cactusWidth,
+            height: cactusHeight
+        });
+        set(eye, { x: X(0) - 48, y: Y(1.5) - 22 });
+        set(groundTag, {
+            y: size.h - 25,
+            text: size.w < 520 ? '' : `ground ${Math.round(temp())} °C`
+        });
+
+        const angle = -1.5 / aim;
+        const hit = trace(bend, 1.5, angle, 650, 200);
+        const sawCactus = hit.hit === null && hit.z < 1.6;
+        const path = trace(bend, 1.5, angle, sawCactus ? 650 : 790, 240, 0, true).pts;
+        drawRay(path.map(p => [X(p[0]), Y(p[1])]));
+        set(brain, { d: line([[X(0), Y(1.5)], [X(aim), groundY]]) });
+
+        set(knob, {
+            transform: `translate(${X(aim)} ${groundY + 31})`,
+            'aria-valuenow': Math.round(aim),
+            'aria-valuemin': 165,
+            'aria-valuemax': 610
+        });
+        const flip = X(aim) > size.w - 100;
+        set(distance, {
+            x: flip ? -26 : 26,
+            'text-anchor': flip ? 'end' : 'start',
+            text: Math.round(aim) + ' m'
+        });
+
+        // what you see
+        const seen = look(bend, 1.5, 650, -0.0098, 0.0036, 100);
+        const pixels = 450 / (0.0036 + 0.0098);
+        wet = [];
+        seen.rows.forEach((row, i) => {
+            picture.row(i, 0, i * 4.5, 800, 4.5, 400, pixels / 650, row.hi, row.lo);
+            if (row.turned && hot > 1) {
+                wet.push(i);
+            }
+        });
+        set(ring, { transform: `translate(400 ${(0.0036 - angle) * pixels})` });
+
+        // where the puddle starts
+        const turned = seen.edge.filter(e => !e.ground && e.th < -1.5 / 650 && e.v > 0);
+        let start = 650;
+        if (turned.length > 0) {
+            start = 1.5 / -turned[turned.length - 1].th;
+        }
+        const hasPuddle = hot > 1 && start < 625;
+        set(puddle, {
+            x: X(start),
+            y: groundY - 6,
+            width: Math.max(0, X(650) - X(start)),
+            opacity: hasPuddle ? 1 : 0
+        });
+
+        const metres = Math.round(aim);
+        let message = `You look at the ground ${metres} m ahead, but the light came from the sky. Your brain calls it water.`;
+        if (hit.hit !== null) {
+            message = `You look ${metres} m ahead and just see ground.`;
+        } else if (sawCactus) {
+            message = `You look at the ground ${metres} m ahead, but the light came from the cactus. You see it upside down.`;
+        }
+               toy.querySelector('.say').textContent = message;
+    }
+
+    draggable(
+        knob,
+        stage,
+        () => [X(aim), 0],
+        x => {
+            aim = (x - 58) / (size.w - 58) * 780;
+            redraw();
+        },
+        () => [X(165), X(610), 0, 0]
+    );
+
+    knob.addEventListener('keydown', event => {
+        const steps = { ArrowLeft: -10, ArrowDown: -10, ArrowRight: 10, ArrowUp: 10 };
+        if (!steps[event.key]) {
+            return;
+        }
+        event.preventDefault();
+        aim = clamp(aim + steps[event.key], 165, 610);
+        redraw();
+    });
+
+    shimmer(view, picture, () => wet, () => 2.6 * (temp() - 30) / 40);
+}
