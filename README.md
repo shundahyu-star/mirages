@@ -1,6 +1,6 @@
 # Mirages
 
-Researched and made by me: the equations, article, the drawings `flashlight.png` and `tobaggan.png`, `index.html`, and `style.css`. 
+Researched and made by me: the equations, article, the drawings `flashlight.png` and `tobaggan.png`, `index.html`, and `mirage.js`. 
 
 Made by Claude: `claude-animations.js` and the SVG files. 
 
